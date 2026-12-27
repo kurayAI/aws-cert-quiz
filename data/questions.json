@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "certId": "CLF-C02",
+  "questions": [
+    {
+      "id": "clf-concepts-001",
+      "domain": "concepts",
+      "text": "自社でサーバーを購入する代わりにAWSを使い、使った分だけ支払うようにしました。これはクラウドのどの利点にあたりますか。",
+      "choices": [
+        { "id": "a", "text": "固定費を変動費に置き換えられる" },
+        { "id": "b", "text": "数分で世界中に展開できる" },
+        { "id": "c", "text": "コンプライアンスの責任がすべてAWSに移る" },
+        { "id": "d", "text": "ハードウェアを自社で自由に選定できる" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "先にデータセンターやサーバーへ投資する固定費の代わりに、使った量に応じて支払う変動費にできます。AWSが挙げるクラウドの利点の一つです。",
+        "others": [
+          { "choice": "b", "note": "これもクラウドの利点ですが、地理的な展開の速さの話で、支払い方の話ではありません。" },
+          { "choice": "c", "note": "クラウドを使っても利用者側の責任は残ります（責任共有モデル）。" },
+          { "choice": "d", "note": "物理ハードウェアの選定と管理はAWSが行います。" }
+        ]
+      },
+      "services": ["ec2"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-002",
+      "domain": "concepts",
+      "text": "AWSが「クラウドコンピューティングの6つの利点」として挙げているものはどれですか。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "大きな規模の経済によるメリットを受けられる" },
+        { "id": "b", "text": "数分でグローバルに展開できる" },
+        { "id": "c", "text": "アプリケーションの不具合が自動的に修正される" },
+        { "id": "d", "text": "長期契約をしないとサービスを利用できない" },
+        { "id": "e", "text": "データセンターの運用を自社で続ける必要がある" }
+      ],
+      "answers": ["a", "b"],
+      "explanation": {
+        "why": "多くの利用者の使用量が集まることで単価を下げられる「規模の経済」と、世界各地のリージョンへすぐ展開できることは、いずれも6つの利点に含まれます。",
+        "others": [
+          { "choice": "c", "note": "アプリケーションの品質は利用者の責任で、自動的には直りません。" },
+          { "choice": "d", "note": "基本は従量課金で、長期契約は必須ではありません。" },
+          { "choice": "e", "note": "むしろデータセンターの運用と保守にお金をかけなくて済むことが利点です。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-003",
+      "domain": "concepts",
+      "text": "需要が読めないため、必要な容量を事前に見積もって機器を買うのが難しい状況です。クラウドではどのように対処できますか。",
+      "choices": [
+        { "id": "a", "text": "需要に合わせて容量を増減させる" },
+        { "id": "b", "text": "想定される最大需要の容量を最初に確保し続ける" },
+        { "id": "c", "text": "需要が確定するまでサービスの提供を延期する" },
+        { "id": "d", "text": "毎年1回だけ容量を見直す" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "クラウドでは必要なときに増やし、不要になれば減らせるため、容量を推測で決めなくて済みます。",
+        "others": [
+          { "choice": "b", "note": "使われない容量の費用が無駄になります。" },
+          { "choice": "c", "note": "クラウドを使えば、需要が確定する前でも小さく始められます。" },
+          { "choice": "d", "note": "年1回の見直しでは需要の急な変化に追いつけません。" }
+        ]
+      },
+      "services": ["autoscaling"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-004",
+      "domain": "concepts",
+      "text": "1つのデータセンター群で障害が起きても、Webアプリを動かし続けたいと考えています。最も適切な設計はどれですか。",
+      "choices": [
+        { "id": "a", "text": "複数のアベイラビリティーゾーンにリソースを配置する" },
+        { "id": "b", "text": "1つのアベイラビリティーゾーンに大きなサーバーを1台置く" },
+        { "id": "c", "text": "サーバーのインスタンスサイズを大きくする" },
+        { "id": "d", "text": "毎日バックアップを取るだけにする" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "アベイラビリティーゾーン（AZ）はリージョン内で互いに分離されているため、複数のAZに分けて配置すると、1つのAZの障害に耐えられます。",
+        "others": [
+          { "choice": "b", "note": "1台構成はそこが単一障害点になります。" },
+          { "choice": "c", "note": "性能は上がりますが、障害への耐性は上がりません。" },
+          { "choice": "d", "note": "データの復旧には役立ちますが、障害中もサービスを続ける仕組みではありません。" }
+        ]
+      },
+      "services": ["ec2"],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_fault_isolation_multiaz_region_system.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-005",
+      "domain": "concepts",
+      "text": "AWS Well-Architected Framework の柱に含まれるものはどれですか。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "信頼性" },
+        { "id": "b", "text": "持続可能性" },
+        { "id": "c", "text": "収益性" },
+        { "id": "d", "text": "移植性" },
+        { "id": "e", "text": "市場シェア" }
+      ],
+      "answers": ["a", "b"],
+      "explanation": {
+        "why": "柱は「運用上の優秀性」「セキュリティ」「信頼性」「パフォーマンス効率」「コスト最適化」「持続可能性」の6つです。",
+        "others": [
+          { "choice": "c", "note": "費用面の柱は「コスト最適化」で、収益性という柱はありません。" },
+          { "choice": "d", "note": "移植性は柱に含まれません。" },
+          { "choice": "e", "note": "事業上の指標であり、柱ではありません。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-001",
+      "domain": "security",
+      "text": "Amazon EC2 を使う場合、責任共有モデルで利用者の責任になるものはどれですか。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "ゲストOSの更新とセキュリティパッチの適用" },
+        { "id": "b", "text": "セキュリティグループの設定" },
+        { "id": "c", "text": "データセンターの物理的な入退室管理" },
+        { "id": "d", "text": "仮想化基盤（ハイパーバイザー）の保守" },
+        { "id": "e", "text": "物理サーバーの廃棄" }
+      ],
+      "answers": ["a", "b"],
+      "explanation": {
+        "why": "EC2では、ゲストOS、その上のアプリケーション、AWSが提供するファイアウォールであるセキュリティグループの設定が利用者の責任です。",
+        "others": [
+          { "choice": "c", "note": "施設の物理的な保護はAWSの責任です。" },
+          { "choice": "d", "note": "仮想化基盤の運用はAWSの責任です。" },
+          { "choice": "e", "note": "物理機器の管理と廃棄はAWSの責任です。" }
+        ]
+      },
+      "services": ["ec2", "securitygroup"],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/shared-responsibility.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-002",
+      "domain": "security",
+      "text": "AWSアカウントのルートユーザーの扱いとして、推奨されるものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "MFAを有効にし、ルートユーザーが必要な作業以外では使わない" },
+        { "id": "b", "text": "日常の管理作業はすべてルートユーザーで行う" },
+        { "id": "c", "text": "ルートユーザーのアクセスキーを作成してチームで共有する" },
+        { "id": "d", "text": "パスワードを覚えやすくするためMFAを無効にする" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "ルートユーザーは非常に強い権限を持つため、MFAで保護し、必須の作業に限って使います。日常の作業には権限を絞ったロールなどの一時的な認証情報を使います。",
+        "others": [
+          { "choice": "b", "note": "日常利用は、漏えいや誤操作の影響が大きくなります。" },
+          { "choice": "c", "note": "ルートユーザーのアクセスキーは作らないことが推奨されます。共有も避けます。" },
+          { "choice": "d", "note": "MFAはルートユーザーを守る重要な対策です。" }
+        ]
+      },
+      "services": ["iam"],
+      "reference_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-003",
+      "domain": "security",
+      "text": "「誰が、いつ、どのAWS APIを呼び出したか」を後から調査したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS CloudTrail" },
+        { "id": "b", "text": "Amazon CloudFront" },
+        { "id": "c", "text": "AWS Shield" },
+        { "id": "d", "text": "AWS Artifact" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "CloudTrailは、ユーザー、ロール、AWSサービスが行った操作を記録します。監査や調査に使います。",
+        "others": [
+          { "choice": "b", "note": "コンテンツを利用者の近くから配信するCDNです。" },
+          { "choice": "c", "note": "DDoS攻撃からの保護サービスです。" },
+          { "choice": "d", "note": "AWSのコンプライアンス報告書を入手する窓口で、自分のアカウントの操作記録ではありません。" }
+        ]
+      },
+      "services": ["cloudtrail", "cloudfront", "shield", "artifact"],
+      "reference_url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-security-services.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-004",
+      "domain": "security",
+      "text": "監査対応のため、AWSのコンプライアンス報告書（第三者監査の結果）を入手したい場合に使うものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Artifact" },
+        { "id": "b", "text": "Amazon GuardDuty" },
+        { "id": "c", "text": "AWS CloudTrail" },
+        { "id": "d", "text": "AWS Budgets" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "AWS Artifactは、AWSのセキュリティとコンプライアンスの報告書を追加料金なしでオンデマンドに入手できるセルフサービスの窓口です。",
+        "others": [
+          { "choice": "b", "note": "アカウントへの脅威を検出するサービスです。" },
+          { "choice": "c", "note": "自分のアカウントで行われた操作を記録するサービスです。" },
+          { "choice": "d", "note": "費用や使用量の予算とアラートを管理するサービスです。" }
+        ]
+      },
+      "services": ["artifact", "guardduty", "cloudtrail", "budgets"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-005",
+      "domain": "security",
+      "text": "Amazon VPC のセキュリティグループの説明として正しいものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "インスタンス単位で働き、ステートフルで、許可ルールのみを指定する" },
+        { "id": "b", "text": "サブネット単位で働き、ステートレスで、拒否ルールも指定できる" },
+        { "id": "c", "text": "リージョン単位で働き、DNSの名前解決を制御する" },
+        { "id": "d", "text": "IAMユーザー単位で働き、APIの権限を制御する" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "セキュリティグループはインスタンスに関連付ける仮想ファイアウォールです。ステートフルなので、許可した通信の戻りは自動的に許可されます。",
+        "others": [
+          { "choice": "b", "note": "これはネットワークACLの説明です。" },
+          { "choice": "c", "note": "DNSはAmazon Route 53の役割です。" },
+          { "choice": "d", "note": "APIの権限はIAMポリシーで制御します。" }
+        ]
+      },
+      "services": ["securitygroup", "vpc", "iam", "route53"],
+      "reference_url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-001",
+      "domain": "technology",
+      "text": "サーバーを管理せずに、ファイルのアップロードなどのイベントをきっかけにコードを実行したい場合に適したサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Lambda" },
+        { "id": "b", "text": "Amazon EC2" },
+        { "id": "c", "text": "Amazon RDS" },
+        { "id": "d", "text": "Amazon VPC" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Lambdaはサーバーのプロビジョニングや管理なしにコードを実行でき、リクエストに応じて自動的にスケールします。",
+        "others": [
+          { "choice": "b", "note": "仮想サーバーなので、OSなどを自分で管理します。" },
+          { "choice": "c", "note": "マネージドなリレーショナルデータベースです。" },
+          { "choice": "d", "note": "論理的に分離された仮想ネットワークです。" }
+        ]
+      },
+      "services": ["lambda", "ec2", "rds", "vpc"],
+      "reference_url": "https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-002",
+      "domain": "technology",
+      "text": "年に1回も読み出さない可能性がある監査用データを、できるだけ低コストで長期保管したいと考えています。取り出しに時間がかかってもかまいません。適切なストレージクラスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "S3 Glacier Deep Archive" },
+        { "id": "b", "text": "S3 Standard" },
+        { "id": "c", "text": "S3 Glacier Instant Retrieval" },
+        { "id": "d", "text": "Amazon EBS" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "S3 Glacier Deep Archiveは、めったにアクセスしないデータ向けの最も低コストなクラスです。読み出す前に復元が必要で、最低保存期間は180日です。",
+        "others": [
+          { "choice": "b", "note": "頻繁にアクセスするデータ向けで、保管単価は高めです。" },
+          { "choice": "c", "note": "すぐに読み出せるアーカイブ向けで、保管単価はDeep Archiveより高くなります。" },
+          { "choice": "d", "note": "EC2インスタンスで使うブロックストレージで、長期アーカイブ向けではありません。" }
+        ]
+      },
+      "services": ["s3", "ebs", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-003",
+      "domain": "technology",
+      "text": "Amazon RDS のマルチAZ DBインスタンス配置の主な目的はどれですか。",
+      "choices": [
+        { "id": "a", "text": "別のAZの待機系へ自動フェイルオーバーできるようにして、可用性を高める" },
+        { "id": "b", "text": "待機系に読み取りを分散して、読み取り性能を上げる" },
+        { "id": "c", "text": "利用者の近くのエッジロケーションにデータをキャッシュする" },
+        { "id": "d", "text": "リレーショナルデータベースをNoSQLに変換する" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "別のAZに同期レプリケーションされる待機系を持ち、障害時には自動で切り替わります。",
+        "others": [
+          { "choice": "b", "note": "DBインスタンス配置の待機系は読み取りに使えません。読み取りの分散にはリードレプリカなどを使います。" },
+          { "choice": "c", "note": "エッジでのキャッシュはCloudFrontの役割です。" },
+          { "choice": "d", "note": "データベースの種類を変える機能ではありません。" }
+        ]
+      },
+      "services": ["rds", "cloudfront"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-004",
+      "domain": "technology",
+      "text": "世界中の利用者に、画像や動画を低い遅延で配信したい場合に適したサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon CloudFront" },
+        { "id": "b", "text": "AWS CloudTrail" },
+        { "id": "c", "text": "Amazon EBS" },
+        { "id": "d", "text": "AWS IAM" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "CloudFrontは、遅延が最も小さいエッジロケーションへ要求を振り分け、キャッシュしたコンテンツを配信します。",
+        "others": [
+          { "choice": "b", "note": "アカウントの操作を記録するサービスです。" },
+          { "choice": "c", "note": "EC2インスタンスで使うブロックストレージです。" },
+          { "choice": "d", "note": "ユーザーと権限を管理するサービスです。" }
+        ]
+      },
+      "services": ["cloudfront", "cloudtrail", "ebs", "iam"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-005",
+      "domain": "technology",
+      "text": "サーバーを管理する必要がないサービスはどれですか。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "AWS Lambda" },
+        { "id": "b", "text": "Amazon DynamoDB" },
+        { "id": "c", "text": "Amazon EC2" },
+        { "id": "d", "text": "EC2インスタンスに自分でインストールしたMySQL" },
+        { "id": "e", "text": "EC2インスタンスに自分で構築したWebサーバー" }
+      ],
+      "answers": ["a", "b"],
+      "explanation": {
+        "why": "Lambdaはコード実行、DynamoDBはNoSQLデータベースのサーバーレスサービスで、サーバーの管理はAWSが行います。",
+        "others": [
+          { "choice": "c", "note": "仮想サーバーそのものなので、OSの管理が必要です。" },
+          { "choice": "d", "note": "OSとデータベースの両方を自分で管理します。" },
+          { "choice": "e", "note": "OSとWebサーバーソフトを自分で管理します。" }
+        ]
+      },
+      "services": ["lambda", "dynamodb", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/lambda/latest/dg/ddb-rds-database-decision.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-001",
+      "domain": "billing",
+      "text": "中断されても再実行できるバッチ処理を、できるだけ安く実行したい場合に適したEC2の購入オプションはどれですか。",
+      "choices": [
+        { "id": "a", "text": "スポットインスタンス" },
+        { "id": "b", "text": "オンデマンドインスタンス" },
+        { "id": "c", "text": "Dedicated Hosts" },
+        { "id": "d", "text": "Savings Plans" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "スポットインスタンスは余剰キャパシティを使うため、オンデマンドより最大90%安くなります。2分前の通知で中断されることがあるので、中断に耐える処理に向きます。",
+        "others": [
+          { "choice": "b", "note": "中断されにくく柔軟ですが、割引はありません。" },
+          { "choice": "c", "note": "専有の物理サーバーが必要な場合の選択肢で、節約が主目的ではありません。" },
+          { "choice": "d", "note": "継続的な利用を約束する代わりの割引で、安定した使い方に向きます。" }
+        ]
+      },
+      "services": ["ec2", "savingsplans"],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/select-the-best-pricing-model.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-002",
+      "domain": "billing",
+      "text": "今後1年以上、安定してコンピューティングを使う見込みがあります。一定の利用額を約束して割引を受けられる仕組みはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Savings Plans" },
+        { "id": "b", "text": "スポットインスタンス" },
+        { "id": "c", "text": "AWS Budgets" },
+        { "id": "d", "text": "AWS Pricing Calculator" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Savings Plansは、1年または3年の期間で1時間あたりの利用額を約束する代わりに割引を受けられます。EC2、Fargate、Lambdaなどが対象です。",
+        "others": [
+          { "choice": "b", "note": "利用額の約束はなく、中断されることがある購入オプションです。" },
+          { "choice": "c", "note": "予算の超過を通知するためのサービスで、割引の仕組みではありません。" },
+          { "choice": "d", "note": "利用前に費用を見積もるツールです。" }
+        ]
+      },
+      "services": ["savingsplans", "budgets", "pricingcalculator", "lambda", "fargate", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/pdfs/savingsplans/latest/userguide/savingsplans.pdf",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-003",
+      "domain": "billing",
+      "text": "月の費用が設定した金額を超えそうになったら通知を受け取りたい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Budgets" },
+        { "id": "b", "text": "AWS Pricing Calculator" },
+        { "id": "c", "text": "AWS Artifact" },
+        { "id": "d", "text": "AWS CloudTrail" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "AWS Budgetsは予算を設定し、実績または予測がしきい値を超えたときにアラートを送れます。",
+        "others": [
+          { "choice": "b", "note": "利用前の見積もりに使うツールで、実際の利用は監視しません。" },
+          { "choice": "c", "note": "コンプライアンス報告書を入手する窓口です。" },
+          { "choice": "d", "note": "API操作を記録するサービスです。" }
+        ]
+      },
+      "services": ["budgets", "pricingcalculator", "artifact", "cloudtrail"],
+      "reference_url": "https://docs.aws.amazon.com/decision-guides/latest/cost-management-on-aws-how-to-choose/cost-management-on-aws-how-to-choose.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-004",
+      "domain": "billing",
+      "text": "AWSに移行する前に、構成案の月額費用を見積もりたい場合に使うものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Pricing Calculator" },
+        { "id": "b", "text": "AWS Cost Explorer" },
+        { "id": "c", "text": "AWS Trusted Advisor" },
+        { "id": "d", "text": "Amazon GuardDuty" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "AWS Pricing Calculatorは、利用を始める前に構成ごとの費用を無料で見積もれるツールです。",
+        "others": [
+          { "choice": "b", "note": "主に、実際に発生した費用や使用量を分析するツールです。" },
+          { "choice": "c", "note": "利用中の環境をチェックして改善を提案するサービスです。" },
+          { "choice": "d", "note": "脅威を検出するサービスで、費用の見積もりはできません。" }
+        ]
+      },
+      "services": ["pricingcalculator", "costexplorer", "trustedadvisor", "guardduty"],
+      "reference_url": "https://docs.aws.amazon.com/decision-guides/latest/cost-management-on-aws-how-to-choose/cost-management-on-aws-how-to-choose.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-005",
+      "domain": "billing",
+      "text": "AWS Trusted Advisor がチェックして推奨事項を示すカテゴリはどれですか。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "コスト最適化" },
+        { "id": "b", "text": "セキュリティ" },
+        { "id": "c", "text": "アプリケーションのソースコードの文法" },
+        { "id": "d", "text": "社員の勤怠管理" },
+        { "id": "e", "text": "Webサイトのデザイン" }
+      ],
+      "answers": ["a", "b"],
+      "explanation": {
+        "why": "Trusted Advisorは、コスト最適化、パフォーマンス、セキュリティ、耐障害性、サービスの上限、運用上の優秀性などの観点で環境をチェックします。",
+        "others": [
+          { "choice": "c", "note": "ソースコードの確認はTrusted Advisorの対象ではありません。" },
+          { "choice": "d", "note": "AWSリソースのチェックとは関係がありません。" },
+          { "choice": "e", "note": "画面デザインは対象ではありません。" }
+        ]
+      },
+      "services": ["trustedadvisor"],
+      "reference_url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+      "review_status": "reviewed"
+    }
+  ]
+}

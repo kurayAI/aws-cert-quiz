@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "certs": [
+    {
+      "id": "CLF-C02",
+      "name": "AWS Certified Cloud Practitioner",
+      "questions": "data/questions.json",
+      "domains": [
+        { "id": "concepts", "name": "クラウドのコンセプト" },
+        { "id": "security", "name": "セキュリティとコンプライアンス" },
+        { "id": "technology", "name": "クラウドテクノロジーとサービス" },
+        { "id": "billing", "name": "請求、料金、サポート" }
+      ]
+    }
+  ]
+}

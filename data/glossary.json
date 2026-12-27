@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "terms": [
+    { "id": "ec2", "name": "Amazon EC2", "category": "コンピューティング", "summary": "仮想サーバー。OSから上は自分で管理する。" },
+    { "id": "lambda", "name": "AWS Lambda", "category": "コンピューティング", "summary": "サーバーを管理せずにコードを実行するサーバーレスサービス。" },
+    { "id": "fargate", "name": "AWS Fargate", "category": "コンピューティング", "summary": "サーバーを管理せずにコンテナを動かす実行環境。" },
+    { "id": "autoscaling", "name": "Amazon EC2 Auto Scaling", "category": "コンピューティング", "summary": "需要に合わせてEC2インスタンスの台数を自動で増減する。" },
+    { "id": "s3", "name": "Amazon S3", "category": "ストレージ", "summary": "オブジェクトストレージ。用途に応じて複数のストレージクラスを選べる。" },
+    { "id": "ebs", "name": "Amazon EBS", "category": "ストレージ", "summary": "EC2インスタンスで使うブロックストレージ。" },
+    { "id": "rds", "name": "Amazon RDS", "category": "データベース", "summary": "マネージドなリレーショナルデータベース。" },
+    { "id": "dynamodb", "name": "Amazon DynamoDB", "category": "データベース", "summary": "フルマネージドでサーバーレスのNoSQLデータベース。" },
+    { "id": "vpc", "name": "Amazon VPC", "category": "ネットワークと配信", "summary": "AWS上に作る、論理的に分離された仮想ネットワーク。" },
+    { "id": "cloudfront", "name": "Amazon CloudFront", "category": "ネットワークと配信", "summary": "エッジロケーションから低い遅延でコンテンツを配信するCDN。" },
+    { "id": "route53", "name": "Amazon Route 53", "category": "ネットワークと配信", "summary": "DNSサービス。ドメイン名の管理と名前解決を行う。" },
+    { "id": "iam", "name": "AWS IAM", "category": "セキュリティとコンプライアンス", "summary": "誰が何をできるかを管理する（ユーザー、ロール、ポリシー）。" },
+    { "id": "securitygroup", "name": "セキュリティグループ", "category": "セキュリティとコンプライアンス", "summary": "インスタンス単位の仮想ファイアウォール。ステートフルで許可ルールのみ。" },
+    { "id": "shield", "name": "AWS Shield", "category": "セキュリティとコンプライアンス", "summary": "DDoS攻撃からの保護。Standardは追加料金なしで自動的に適用される。" },
+    { "id": "guardduty", "name": "Amazon GuardDuty", "category": "セキュリティとコンプライアンス", "summary": "ログを分析して脅威を検出する。" },
+    { "id": "artifact", "name": "AWS Artifact", "category": "セキュリティとコンプライアンス", "summary": "AWSのコンプライアンス報告書などを入手する窓口。" },
+    { "id": "cloudtrail", "name": "AWS CloudTrail", "category": "管理とガバナンス", "summary": "ユーザーやサービスの操作（APIコール）を記録する。" },
+    { "id": "trustedadvisor", "name": "AWS Trusted Advisor", "category": "管理とガバナンス", "summary": "環境をチェックし、コストやセキュリティなどの改善を提案する。" },
+    { "id": "budgets", "name": "AWS Budgets", "category": "料金と請求", "summary": "予算を設定し、超過やその予測を通知する。" },
+    { "id": "costexplorer", "name": "AWS Cost Explorer", "category": "料金と請求", "summary": "発生した費用と使用量をグラフで分析する。" },
+    { "id": "pricingcalculator", "name": "AWS Pricing Calculator", "category": "料金と請求", "summary": "利用前に費用を見積もる無料のツール。" },
+    { "id": "savingsplans", "name": "Savings Plans", "category": "料金と請求", "summary": "1年または3年の利用額を約束して割引を受ける仕組み。" }
+  ]
+}
