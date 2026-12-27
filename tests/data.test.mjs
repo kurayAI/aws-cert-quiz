@@ -9,16 +9,22 @@ const raw = read(cert.questions);
 const glossary = read('data/glossary.json');
 const { questions, errors } = validateQuestions(raw, cert);
 
-test('全20問が検証を通る', () => {
+test('全80問が検証を通る', () => {
   assert.deepEqual(errors, []);
-  assert.equal(questions.length, 20);
+  assert.equal(questions.length, 80);
 });
 
-test('各分野5問で、複数選択を1問以上含む', () => {
+test('分野ごとの問題数と、追加分006〜015の複数選択は2〜3問', () => {
+  const counts = { concepts: 18, security: 21, technology: 23, billing: 18 };
   for (const { id } of cert.domains) {
     const list = questions.filter((q) => q.domain === id);
-    assert.equal(list.length, 5, id);
-    assert.ok(list.some((q) => q.answers.length > 1), `${id}: 複数選択がない`);
+    assert.equal(list.length, counts[id], id);
+    const added = list.filter((q) => {
+      const n = Number(q.id.slice(-3));
+      return n >= 6 && n <= 15;
+    });
+    const multi = added.filter((q) => q.answers.length > 1).length;
+    assert.ok(multi >= 2 && multi <= 3, `${id}: 追加分の複数選択が${multi}問`);
   }
 });
 

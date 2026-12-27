@@ -466,6 +466,1399 @@
       "services": ["trustedadvisor"],
       "reference_url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
       "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-006",
+      "domain": "concepts",
+      "text": "新機能の検証用サーバーを、これまでは調達に数週間かけていましたが、AWSでは数分で用意できるようになりました。開発チームが試せる回数も増えています。これはクラウドのどの利点を表していますか。",
+      "choices": [
+        { "id": "a", "text": "規模の経済により単価が下がる" },
+        { "id": "b", "text": "容量を事前に予測しなくてよい" },
+        { "id": "c", "text": "速度と俊敏性が高まる" },
+        { "id": "d", "text": "データセンターの運用費が不要になる" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "リソースを数分で用意できると、実験や開発にかかる時間とコストが下がります。AWSが挙げるクラウドの利点の一つです。",
+        "others": [
+          { "choice": "a", "note": "多数の利用者の利用量が集まることで料金が下がる利点で、用意にかかる時間の話ではありません。" },
+          { "choice": "b", "note": "必要量を推測せずに増減できる利点です。関連はありますが、問題の中心は試すまでの速さです。" },
+          { "choice": "d", "note": "設備の運用から解放される利点で、試行の速さそのものではありません。" }
+        ]
+      },
+      "services": ["ec2"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-007",
+      "domain": "concepts",
+      "text": "法規制のため一部のデータは自社データセンターに残し、Webアプリケーションは AWS で動かして、両者を接続します。このデプロイモデルはどれですか。",
+      "choices": [
+        { "id": "a", "text": "クラウドのみのデプロイ" },
+        { "id": "b", "text": "オンプレミスのみのデプロイ" },
+        { "id": "c", "text": "マルチAZ配置" },
+        { "id": "d", "text": "ハイブリッドデプロイ" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "クラウドのリソースと、クラウドにない既存のインフラを接続して使う形がハイブリッドデプロイです。",
+        "others": [
+          { "choice": "a", "note": "アプリケーションのすべてをクラウドで動かすモデルです。" },
+          { "choice": "b", "note": "自社設備だけで仮想化などを使って運用するモデルです。" },
+          { "choice": "c", "note": "1つのリージョン内の複数のアベイラビリティーゾーンに配置する構成で、デプロイモデルの分類ではありません。" }
+        ]
+      },
+      "services": ["directconnect"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-008",
+      "domain": "concepts",
+      "text": "注文受付の処理が、後段の出荷処理の遅延や停止の影響を受けないようにしたいと考えています。2つの処理の間にメッセージキューを置く設計は、どの考え方にあたりますか。",
+      "choices": [
+        { "id": "a", "text": "コンポーネントを疎結合にする" },
+        { "id": "b", "text": "垂直スケーリングする" },
+        { "id": "c", "text": "コンポーネントを密結合にする" },
+        { "id": "d", "text": "単一の大きなサーバーに処理をまとめる" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "キューにメッセージをためておくと、後段が止まっていても受付は続けられます。Amazon SQS はこの目的で使われます。",
+        "others": [
+          { "choice": "b", "note": "1台の性能を上げる方法で、処理同士の依存は減りません。" },
+          { "choice": "c", "note": "相手の状態に直接影響されやすくなり、目的と逆になります。" },
+          { "choice": "d", "note": "その1台の障害が全体に及ぶため、影響を切り離せません。" }
+        ]
+      },
+      "services": ["sqs"],
+      "reference_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-009",
+      "domain": "concepts",
+      "text": "アクセス増に対応するため、Webサーバーを大きなインスタンスに変えるのではなく、同じ大きさのサーバーの台数を増やします。この方法と利点の組み合わせとして正しいものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "垂直スケーリングで、1台の障害が全体に与える影響を小さくできる" },
+        { "id": "b", "text": "水平スケーリングで、1台の障害が全体に与える影響を小さくできる" },
+        { "id": "c", "text": "水平スケーリングで、すべての処理が1台に集中する" },
+        { "id": "d", "text": "垂直スケーリングで、性能の上限がなくなる" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "小さなリソースを複数使って横に広げると、負荷が分散され、1つの故障の影響が限られます。",
+        "others": [
+          { "choice": "a", "note": "垂直スケーリングは1台の性能を上げる方法で、台数を増やすことではありません。" },
+          { "choice": "c", "note": "台数を増やすと処理は分散します。" },
+          { "choice": "d", "note": "1台の大きさには上限があります。" }
+        ]
+      },
+      "services": ["ec2", "autoscaling"],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-010",
+      "domain": "concepts",
+      "text": "「サーバーは故障するもの」という前提で設計するとき、信頼性の考え方に最も合うものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "故障しないように高性能な1台だけを使う" },
+        { "id": "b", "text": "故障が起きたら担当者が気づいてから手作業で直す" },
+        { "id": "c", "text": "状態を監視し、異常を検知したら自動で復旧させる" },
+        { "id": "d", "text": "本番で障害が起きるまで復旧手順は確認しない" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "指標を監視して、しきい値を超えたら自動で通知・修復する仕組みを作ると、停止を短くできます。",
+        "others": [
+          { "choice": "a", "note": "どれほど高性能でも故障は起こり得て、1台では代わりがありません。" },
+          { "choice": "b", "note": "人の対応を待つ分、停止時間が長くなります。" },
+          { "choice": "d", "note": "復旧手順は事前に試しておくことが推奨されます。" }
+        ]
+      },
+      "services": ["autoscaling", "cloudwatch"],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-011",
+      "domain": "concepts",
+      "text": "データセンターの契約期限が迫っているため、アプリケーションに変更を加えず、そのままAWSへ移すことにしました。この移行戦略はどれですか。",
+      "choices": [
+        { "id": "a", "text": "リファクタリング" },
+        { "id": "b", "text": "リパーチェス" },
+        { "id": "c", "text": "リタイア" },
+        { "id": "d", "text": "リホスト（リフト&シフト）" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "リホストは、アプリケーションを変更せずに移す方法で、短期間で移行したい場合に選ばれます。",
+        "others": [
+          { "choice": "a", "note": "クラウド向けに設計を作り直す戦略で、変更量が大きくなります。" },
+          { "choice": "b", "note": "別の製品（SaaSなど）に買い替える戦略です。" },
+          { "choice": "c", "note": "不要になったアプリケーションを廃止する戦略です。" }
+        ]
+      },
+      "services": ["ec2"],
+      "reference_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-012",
+      "domain": "concepts",
+      "text": "同じ構成の環境を、開発用・検証用・本番用に手作業の違いなく何度も作りたいと考えています。最も適したものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS CloudFormation でテンプレートから構築する" },
+        { "id": "b", "text": "構成手順書を見ながら毎回コンソールで作成する" },
+        { "id": "c", "text": "AWS Budgets で予算を設定する" },
+        { "id": "d", "text": "Amazon CloudFront を設定する" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "CloudFormation は、リソースをテンプレートに記述して、まとめて作成・管理できます（Infrastructure as Code）。",
+        "others": [
+          { "choice": "b", "note": "手作業のため、抜けや設定の違いが起きやすくなります。" },
+          { "choice": "c", "note": "費用を監視する機能で、環境の構築はできません。" },
+          { "choice": "d", "note": "コンテンツ配信のサービスで、環境を定義して構築するものではありません。" }
+        ]
+      },
+      "services": ["cloudformation"],
+      "reference_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-013",
+      "domain": "concepts",
+      "text": "利用率の低いEC2インスタンスがあります。実際の使用状況の指標をもとに、適切なサイズの推奨を得たい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Artifact" },
+        { "id": "b", "text": "AWS Compute Optimizer" },
+        { "id": "c", "text": "Amazon Route 53" },
+        { "id": "d", "text": "AWS Shield" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "Compute Optimizer は、構成と使用率の指標を分析し、過剰・不足のサイズについて推奨を示します。これがライトサイジングに役立ちます。",
+        "others": [
+          { "choice": "a", "note": "コンプライアンス関連の文書を入手するサービスです。" },
+          { "choice": "c", "note": "ドメイン名の登録やDNSのサービスです。" },
+          { "choice": "d", "note": "DDoS攻撃から保護するサービスです。" }
+        ]
+      },
+      "services": ["computeoptimizer", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-014",
+      "domain": "concepts",
+      "text": "AWS クラウド導入フレームワーク（AWS CAF）の視点（パースペクティブ）に含まれるものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "マーケティング" },
+        { "id": "b", "text": "ビジネス" },
+        { "id": "c", "text": "ハードウェア調達" },
+        { "id": "d", "text": "法務訴訟" },
+        { "id": "e", "text": "ピープル" }
+      ],
+      "answers": ["b", "e"],
+      "explanation": {
+        "why": "AWS CAF の視点は、ビジネス、ピープル、ガバナンス、プラットフォーム、セキュリティ、オペレーションの6つです。",
+        "others": [
+          { "choice": "a", "note": "AWS CAF の6つの視点には含まれません。" },
+          { "choice": "c", "note": "AWS CAF の視点には含まれません。" },
+          { "choice": "d", "note": "AWS CAF の視点には含まれません。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/foundational-capabilities.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-015",
+      "domain": "concepts",
+      "text": "オンプレミスと AWS の総所有コスト（TCO）を比較します。オンプレミス側の費用として含めるべきものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "サーバーなどハードウェアの購入と更新の費用" },
+        { "id": "b", "text": "AWS のデータセンターの建設費用" },
+        { "id": "c", "text": "データセンターの電力と冷却の費用" },
+        { "id": "d", "text": "AWS の従業員の人件費" },
+        { "id": "e", "text": "AWS ドキュメントの閲覧料" }
+      ],
+      "answers": ["a", "c"],
+      "explanation": {
+        "why": "TCO比較では、機器、ソフトウェア、電力、冷却、設置スペース、運用の人手などを含めて比べます。",
+        "others": [
+          { "choice": "b", "note": "AWSの料金に含まれるもので、利用者のオンプレミス費用ではありません。" },
+          { "choice": "d", "note": "AWS側の費用で、オンプレミスの費用ではありません。" },
+          { "choice": "e", "note": "ドキュメントは無料で公開されています。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/life-sciences-lens/lsperf06-bp02.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-006",
+      "domain": "security",
+      "text": "EC2インスタンス上のアプリケーションから Amazon S3 にアクセスします。アクセスキーをサーバーに保存しない方法として最も適切なものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "ルートユーザーのアクセスキーを設定ファイルに書く" },
+        { "id": "b", "text": "IAMユーザーのアクセスキーをソースコードに埋め込む" },
+        { "id": "c", "text": "必要な権限を持つIAMロールをインスタンスに割り当てる" },
+        { "id": "d", "text": "S3バケットを誰でも読み書きできる状態にする" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "IAMロールを使うと、自動で更新される一時的な認証情報がアプリケーションに渡されます。",
+        "others": [
+          { "choice": "a", "note": "ルートユーザーのキーは使うべきではなく、漏えい時の影響が最大になります。" },
+          { "choice": "b", "note": "長期の認証情報がコードと一緒に漏れる危険があります。" },
+          { "choice": "d", "note": "認証なしで第三者がアクセスできてしまいます。" }
+        ]
+      },
+      "services": ["iam", "ec2", "s3"],
+      "reference_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-007",
+      "domain": "security",
+      "text": "社員が、既存の社内IDを使って複数のAWSアカウントへまとめてサインインできるようにし、アクセスを一元管理したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon GuardDuty" },
+        { "id": "b", "text": "AWS KMS" },
+        { "id": "c", "text": "AWS Shield" },
+        { "id": "d", "text": "AWS IAM Identity Center" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "IAM Identity Center は、既存のIDプロバイダーと連携して、複数アカウントやアプリケーションへのアクセスを一元管理できます。",
+        "others": [
+          { "choice": "a", "note": "脅威を検知するサービスで、サインインの管理はしません。" },
+          { "choice": "b", "note": "暗号化キーを管理するサービスです。" },
+          { "choice": "c", "note": "DDoS対策のサービスです。" }
+        ]
+      },
+      "services": ["identitycenter"],
+      "reference_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-008",
+      "domain": "security",
+      "text": "Amazon RDS でデータベースを運用する場合、AWSが担当する作業はどれですか。",
+      "choices": [
+        { "id": "a", "text": "データベースエンジンやOSへのパッチ適用の仕組みを提供し、実施する" },
+        { "id": "b", "text": "アプリケーションのSQLクエリを最適化する" },
+        { "id": "c", "text": "テーブルに保存するデータの内容を管理する" },
+        { "id": "d", "text": "データベースユーザーにどの権限を与えるかを決める" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "RDSはマネージドサービスのため、バックアップやソフトウェアのパッチ適用などをAWSが担います。データと権限の管理は利用者に残ります。",
+        "others": [
+          { "choice": "b", "note": "クエリやアプリケーションの調整は利用者の担当です。" },
+          { "choice": "c", "note": "データそのものの管理は利用者の責任です。" },
+          { "choice": "d", "note": "アクセス権限の設計は利用者の責任です。" }
+        ]
+      },
+      "services": ["rds"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-009",
+      "domain": "security",
+      "text": "S3やEBSなどのデータを暗号化するための鍵を作成し、利用を管理したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS CloudTrail" },
+        { "id": "b", "text": "AWS Key Management Service（AWS KMS）" },
+        { "id": "c", "text": "Amazon Inspector" },
+        { "id": "d", "text": "AWS Artifact" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "AWS KMS は、暗号化キーの作成と管理を行い、多くのAWSサービスと連携します。",
+        "others": [
+          { "choice": "a", "note": "APIの操作履歴を記録するサービスです。" },
+          { "choice": "c", "note": "脆弱性を検査するサービスです。" },
+          { "choice": "d", "note": "コンプライアンス文書を入手するサービスです。" }
+        ]
+      },
+      "services": ["kms", "s3", "ebs"],
+      "reference_url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-010",
+      "domain": "security",
+      "text": "AWSアカウントで、通常と異なるAPI呼び出しや不審な通信などの脅威を継続的に検知したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Secrets Manager" },
+        { "id": "b", "text": "AWS Budgets" },
+        { "id": "c", "text": "Amazon GuardDuty" },
+        { "id": "d", "text": "AWS Certificate Manager" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "GuardDuty は、CloudTrailのイベント、VPCフローログ、DNSログなどを分析して脅威を検知します。",
+        "others": [
+          { "choice": "a", "note": "パスワードなどの秘密情報を保管するサービスです。" },
+          { "choice": "b", "note": "費用と使用量を監視するサービスです。" },
+          { "choice": "d", "note": "SSL/TLS証明書を管理するサービスです。" }
+        ]
+      },
+      "services": ["guardduty", "cloudtrail"],
+      "reference_url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-011",
+      "domain": "security",
+      "text": "EC2インスタンスとコンテナイメージの既知のソフトウェア脆弱性、およびEC2インスタンスの意図しないネットワーク公開を、自動でスキャンしたい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon GuardDuty" },
+        { "id": "b", "text": "AWS Shield" },
+        { "id": "c", "text": "AWS CloudTrail" },
+        { "id": "d", "text": "Amazon Inspector" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "Amazon Inspector は、EC2、ECRのコンテナイメージ、Lambda関数の脆弱性を継続的に検査します。",
+        "others": [
+          { "choice": "a", "note": "不審な活動などの脅威を検知するサービスで、脆弱性のスキャンが主目的ではありません。" },
+          { "choice": "b", "note": "DDoS攻撃対策のサービスです。" },
+          { "choice": "c", "note": "操作の記録を残すサービスです。" }
+        ]
+      },
+      "services": ["inspector", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-012",
+      "domain": "security",
+      "text": "アプリケーションが使うデータベースのパスワードを安全に保管し、定期的に自動でローテーションしたい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Secrets Manager" },
+        { "id": "b", "text": "Amazon CloudWatch" },
+        { "id": "c", "text": "AWS Trusted Advisor" },
+        { "id": "d", "text": "Amazon Route 53" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Secrets Manager は、認証情報の保管・取得に加え、自動ローテーションを設定できます。",
+        "others": [
+          { "choice": "b", "note": "指標やログを監視するサービスです。" },
+          { "choice": "c", "note": "ベストプラクティスに沿った確認と推奨を行うサービスです。" },
+          { "choice": "d", "note": "DNSのサービスです。" }
+        ]
+      },
+      "services": ["secretsmanager"],
+      "reference_url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-013",
+      "domain": "security",
+      "text": "IAMのセキュリティのベストプラクティスとして適切なものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "作業に必要な最小限の権限だけを与える" },
+        { "id": "b", "text": "管理しやすいように全員に管理者権限を与える" },
+        { "id": "c", "text": "チームで1つのIAMユーザーを共有する" },
+        { "id": "d", "text": "使っていないユーザーや認証情報を削除する" },
+        { "id": "e", "text": "日常の作業にはルートユーザーを使う" }
+      ],
+      "answers": ["a", "d"],
+      "explanation": {
+        "why": "最小権限、不要な認証情報の削除、MFA、一時的な認証情報の利用などが推奨されています。",
+        "others": [
+          { "choice": "b", "note": "最小権限の原則に反します。" },
+          { "choice": "c", "note": "誰が操作したか追えなくなります。" },
+          { "choice": "e", "note": "ルートユーザーは、それが必須の作業に限って使います。" }
+        ]
+      },
+      "services": ["iam"],
+      "reference_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-014",
+      "domain": "security",
+      "text": "データの暗号化に関する説明として正しいものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "保管時の暗号化をすれば、通信経路の暗号化は自動的に不要になる" },
+        { "id": "b", "text": "保管時の暗号化は、ディスクやストレージに保存されたデータを保護する" },
+        { "id": "c", "text": "暗号化すれば、アクセス権限の設定は不要になる" },
+        { "id": "d", "text": "AWSではデータを暗号化する手段が提供されていない" },
+        { "id": "e", "text": "転送時の暗号化は、TLSなどでネットワーク上を流れるデータを保護する" }
+      ],
+      "answers": ["b", "e"],
+      "explanation": {
+        "why": "保管時（at rest）と転送時（in transit）の両方を保護するのが基本です。",
+        "others": [
+          { "choice": "a", "note": "保存中と通信中は別の対策が必要です。" },
+          { "choice": "c", "note": "誰がデータと鍵を使えるかの管理は引き続き必要です。" },
+          { "choice": "d", "note": "KMSなど、暗号化の機能が提供されています。" }
+        ]
+      },
+      "services": ["kms"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-caf-security-perspective/data-protection.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-015",
+      "domain": "security",
+      "text": "インターネットに公開しているWebアプリケーションを保護します。目的とサービスの説明として正しいものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "AWS WAF で、SQLインジェクションなどの不正なHTTPリクエストを条件で遮断する" },
+        { "id": "b", "text": "Amazon Inspector で、受信するHTTPリクエストをリアルタイムに遮断する" },
+        { "id": "c", "text": "AWS Shield Standard により、一般的なDDoS攻撃への保護が追加料金なしで適用される" },
+        { "id": "d", "text": "AWS Artifact で、DDoS攻撃を緩和する" },
+        { "id": "e", "text": "AWS KMS で、不正なアクセス元のIPアドレスをブロックする" }
+      ],
+      "answers": ["a", "c"],
+      "explanation": {
+        "why": "WAFはHTTP(S)リクエストを検査して制御し、Shield StandardはDDoSからの基本的な保護を提供します。",
+        "others": [
+          { "choice": "b", "note": "Inspectorは脆弱性を検査するサービスで、リクエストの遮断はしません。" },
+          { "choice": "d", "note": "Artifactはコンプライアンス文書を入手するサービスです。" },
+          { "choice": "e", "note": "KMSは暗号化キーの管理サービスです。" }
+        ]
+      },
+      "services": ["waf", "shield"],
+      "reference_url": "https://docs.aws.amazon.com/decision-guides/latest/waf-or-shield/waf-or-shield.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-006",
+      "domain": "technology",
+      "text": "複数のアベイラビリティーゾーンにあるEC2インスタンスへ、受信トラフィックを振り分けて、正常なインスタンスだけに送りたい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon EBS" },
+        { "id": "b", "text": "AWS CloudTrail" },
+        { "id": "c", "text": "Elastic Load Balancing" },
+        { "id": "d", "text": "Amazon SNS" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "Elastic Load Balancing は、ヘルスチェックを行い、正常なターゲットにトラフィックを分散します。",
+        "others": [
+          { "choice": "a", "note": "EC2用のブロックストレージです。" },
+          { "choice": "b", "note": "操作の記録を残すサービスです。" },
+          { "choice": "d", "note": "通知を配信するサービスです。" }
+        ]
+      },
+      "services": ["elb", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-007",
+      "domain": "technology",
+      "text": "複数のLinuxサーバーから同時にアクセスできる、容量が自動で伸縮する共有ファイルストレージが必要です。どれを使いますか。",
+      "choices": [
+        { "id": "a", "text": "Amazon EBS" },
+        { "id": "b", "text": "Amazon S3" },
+        { "id": "c", "text": "インスタンスストア" },
+        { "id": "d", "text": "Amazon EFS" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "Amazon EFS は、多数のコンピューティングリソースから共有できる、伸縮するファイルストレージです。",
+        "others": [
+          { "choice": "a", "note": "主に1台のインスタンスに接続して使うブロックストレージです。" },
+          { "choice": "b", "note": "オブジェクトストレージで、通常のファイルシステムとして共有するサービスではありません。" },
+          { "choice": "c", "note": "インスタンスに付属する一時的なストレージで、共有できません。" }
+        ]
+      },
+      "services": ["efs"],
+      "reference_url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-008",
+      "domain": "technology",
+      "text": "コンテナ化したアプリケーションを、サーバーの準備や管理をせずに実行したい場合の組み合わせとして適切なものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon ECS と AWS Fargate" },
+        { "id": "b", "text": "Amazon ECS と 自分で管理するEC2インスタンス" },
+        { "id": "c", "text": "Amazon RDS と Amazon EBS" },
+        { "id": "d", "text": "Amazon CloudFront と Amazon Route 53" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "ECS はコンテナのオーケストレーションサービスで、Fargate を使うとサーバーの管理が不要になります。",
+        "others": [
+          { "choice": "b", "note": "コンテナは動かせますが、EC2の容量管理が必要です。" },
+          { "choice": "c", "note": "データベースとストレージの組み合わせで、コンテナの実行基盤ではありません。" },
+          { "choice": "d", "note": "配信とDNSのサービスで、コンテナは実行しません。" }
+        ]
+      },
+      "services": ["ecs", "fargate"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-009",
+      "domain": "technology",
+      "text": "ドメイン名を登録し、利用者のアクセスをWebサイトのサーバーへ名前解決で誘導したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon VPC" },
+        { "id": "b", "text": "Amazon Route 53" },
+        { "id": "c", "text": "AWS Direct Connect" },
+        { "id": "d", "text": "Amazon CloudWatch" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "Route 53 は、ドメイン登録、DNSルーティング、ヘルスチェックを提供します。",
+        "others": [
+          { "choice": "a", "note": "AWS上の仮想ネットワークを作るサービスです。" },
+          { "choice": "c", "note": "自社とAWSを専用線で結ぶサービスです。" },
+          { "choice": "d", "note": "監視のサービスです。" }
+        ]
+      },
+      "services": ["route53"],
+      "reference_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-010",
+      "domain": "technology",
+      "text": "自社の拠点とAWSを、インターネットを経由しない専用の物理接続で結びたい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Site-to-Site VPN" },
+        { "id": "b", "text": "Amazon CloudFront" },
+        { "id": "c", "text": "AWS Direct Connect" },
+        { "id": "d", "text": "インターネットゲートウェイ" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "Direct Connect は、公衆インターネットを経由しない専用接続を提供します。",
+        "others": [
+          { "choice": "a", "note": "インターネット上に暗号化した通信路を作る方式です。" },
+          { "choice": "b", "note": "コンテンツを利用者の近くから配信するサービスです。" },
+          { "choice": "d", "note": "VPCをインターネットに接続する仕組みです。" }
+        ]
+      },
+      "services": ["directconnect"],
+      "reference_url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-011",
+      "domain": "technology",
+      "text": "EC2のCPU使用率を監視し、しきい値を超えたらアラームで通知したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS CloudTrail" },
+        { "id": "b", "text": "AWS Artifact" },
+        { "id": "c", "text": "AWS Pricing Calculator" },
+        { "id": "d", "text": "Amazon CloudWatch" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "CloudWatch は、指標の収集、アラーム、ダッシュボード、ログの確認を行えます。",
+        "others": [
+          { "choice": "a", "note": "だれがどの操作をしたかを記録するサービスで、性能指標の監視が目的ではありません。" },
+          { "choice": "b", "note": "コンプライアンス文書を入手するサービスです。" },
+          { "choice": "c", "note": "利用料金を見積もるツールです。" }
+        ]
+      },
+      "services": ["cloudwatch", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-012",
+      "domain": "technology",
+      "text": "1つの出来事を、メール、SMS、Lambda関数、SQSキューなど複数の受け手へ一斉に配信したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon SNS" },
+        { "id": "b", "text": "Amazon SQS" },
+        { "id": "c", "text": "Amazon EFS" },
+        { "id": "d", "text": "AWS Lambda" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "SNS はトピックに発行すると、登録した複数の受け手に配信するパブリッシュ/サブスクライブ型のサービスです。",
+        "others": [
+          { "choice": "b", "note": "メッセージをためて受信側が取り出すキューで、多数への一斉配信はSNSが担います。" },
+          { "choice": "c", "note": "共有ファイルストレージです。" },
+          { "choice": "d", "note": "コードを実行するサービスで、配信の仕組みそのものではありません。" }
+        ]
+      },
+      "services": ["sns", "sqs", "lambda"],
+      "reference_url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-013",
+      "domain": "technology",
+      "text": "機械学習の専門知識がないチームが、アップロードされた画像から物体や顔、不適切な内容を検出したい場合に使うサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon Inspector" },
+        { "id": "b", "text": "Amazon Rekognition" },
+        { "id": "c", "text": "Amazon Route 53" },
+        { "id": "d", "text": "Amazon DynamoDB" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "Rekognition は、画像と動画を分析するマネージドサービスで、モデルを自分で作らずに利用できます。",
+        "others": [
+          { "choice": "a", "note": "ソフトウェアの脆弱性を検査するサービスで、画像の内容は分析しません。" },
+          { "choice": "c", "note": "DNSのサービスです。" },
+          { "choice": "d", "note": "NoSQLデータベースです。" }
+        ]
+      },
+      "services": ["rekognition"],
+      "reference_url": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-014",
+      "domain": "technology",
+      "text": "AWSのサービスをプログラムやコマンドから操作する手段を2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "AWS Artifact" },
+        { "id": "b", "text": "AWS CLI（コマンドラインインターフェイス）" },
+        { "id": "c", "text": "AWS のリージョン" },
+        { "id": "d", "text": "エッジロケーション" },
+        { "id": "e", "text": "AWS SDK" }
+      ],
+      "answers": ["b", "e"],
+      "explanation": {
+        "why": "CLIはコマンドやスクリプトから、SDKはプログラム言語のコードからAWSを操作できます。ほかにWebのマネジメントコンソールがあります。",
+        "others": [
+          { "choice": "a", "note": "コンプライアンス文書を入手するサービスで、操作の手段ではありません。" },
+          { "choice": "c", "note": "リソースを配置する地理的な場所のことです。" },
+          { "choice": "d", "note": "コンテンツを利用者の近くから配信するための拠点です。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/accessing-aws-services.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-015",
+      "domain": "technology",
+      "text": "ワークロードを配置するAWSリージョンを選ぶときの考慮点として適切なものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "データの保管場所に関する法令や規制" },
+        { "id": "b", "text": "AWSアカウントのパスワードの長さ" },
+        { "id": "c", "text": "利用者に近いことによる応答の速さ（レイテンシー）" },
+        { "id": "d", "text": "IAMユーザー名の付け方" },
+        { "id": "e", "text": "利用者のパソコンの画面サイズ" }
+      ],
+      "answers": ["a", "c"],
+      "explanation": {
+        "why": "コンプライアンス、レイテンシー、サービスの提供状況、料金などを比べてリージョンを選びます。",
+        "others": [
+          { "choice": "b", "note": "リージョンの選択とは関係ありません。" },
+          { "choice": "d", "note": "IAMはグローバルなサービスで、リージョン選定の基準ではありません。" },
+          { "choice": "e", "note": "リージョンの選択とは関係ありません。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/assess-sus.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-006",
+      "domain": "billing",
+      "text": "過去の利用料金の推移をサービス別にグラフで確認し、今後の費用を予測したい場合に使うものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Pricing Calculator" },
+        { "id": "b", "text": "AWS Artifact" },
+        { "id": "c", "text": "AWS Cost Explorer" },
+        { "id": "d", "text": "Amazon Inspector" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "Cost Explorer は、費用と使用量の実績を可視化し、予測も表示します。",
+        "others": [
+          { "choice": "a", "note": "これから使う構成の料金を見積もるツールで、実績の分析はしません。" },
+          { "choice": "b", "note": "コンプライアンス文書を入手するサービスです。" },
+          { "choice": "d", "note": "脆弱性を検査するサービスです。" }
+        ]
+      },
+      "services": ["costexplorer"],
+      "reference_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-007",
+      "domain": "billing",
+      "text": "請求と使用量の詳細な明細データを定期的にAmazon S3へ出力し、独自に分析したい場合に使うものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Budgets のアラート" },
+        { "id": "b", "text": "AWS Trusted Advisor" },
+        { "id": "c", "text": "AWS Health Dashboard" },
+        { "id": "d", "text": "AWS Data Exports（Cost and Usage Report 2.0 を出力）" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "AWS Data Exports では、Cost and Usage Report 2.0（詳細な請求・使用量データ）を繰り返しS3に出力できます。",
+        "others": [
+          { "choice": "a", "note": "予算のしきい値を超えたときに通知する機能で、明細の出力ではありません。" },
+          { "choice": "b", "note": "構成を確認して推奨を示すサービスです。" },
+          { "choice": "c", "note": "AWSのイベントや影響を確認する画面です。" }
+        ]
+      },
+      "services": ["dataexports", "s3"],
+      "reference_url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-008",
+      "domain": "billing",
+      "text": "部署やプロジェクトごとにAWSの費用を分けて集計したい場合の方法として適切なものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "リソースにタグを付け、コスト配分タグとして有効化する" },
+        { "id": "b", "text": "セキュリティグループ名を部署名にする" },
+        { "id": "c", "text": "すべてのリソースを同じ名前にする" },
+        { "id": "d", "text": "CloudTrail のログを削除する" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "タグを付けて請求コンソールで有効化すると、タグごとに費用を整理して確認できます。",
+        "others": [
+          { "choice": "b", "note": "ネットワークの設定名で、請求の集計には使われません。" },
+          { "choice": "c", "note": "区別できず、集計できません。" },
+          { "choice": "d", "note": "操作の記録を失うだけで、費用の分類にはなりません。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-009",
+      "domain": "billing",
+      "text": "利用期間の約束や前払いをせず、使った時間（または秒）に応じてEC2を支払いたい場合の購入方法はどれですか。",
+      "choices": [
+        { "id": "a", "text": "リザーブドインスタンス" },
+        { "id": "b", "text": "オンデマンドインスタンス" },
+        { "id": "c", "text": "Savings Plans" },
+        { "id": "d", "text": "Dedicated Hosts の長期予約" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "オンデマンドは長期の約束がなく、短期や予測しにくい用途に向いています。",
+        "others": [
+          { "choice": "a", "note": "1年または3年の条件を約束して割引を受ける方式です。" },
+          { "choice": "c", "note": "一定の利用額を1年または3年約束して割引を受ける方式です。" },
+          { "choice": "d", "note": "物理サーバー単位の予約で、約束が必要です。" }
+        ]
+      },
+      "services": ["ec2"],
+      "reference_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-010",
+      "domain": "billing",
+      "text": "Amazon EC2 のリザーブドインスタンスの説明として正しいものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "契約すると、専用の物理サーバーが必ず自社の建物に設置される" },
+        { "id": "b", "text": "期間の約束はなく、いつでも無料で解約できる" },
+        { "id": "c", "text": "1年または3年の期間を約束することで、条件に合うオンデマンド利用に割引が適用される" },
+        { "id": "d", "text": "期間が終わると自動的にインスタンスが削除される" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "リザーブドインスタンスは、インスタンスタイプやリージョンなどの条件に合う利用への請求割引です。",
+        "others": [
+          { "choice": "a", "note": "リザーブドインスタンスは請求上の割引で、機器が届くものではありません。" },
+          { "choice": "b", "note": "期間の約束が割引の条件です。" },
+          { "choice": "d", "note": "期限後も実行は続き、オンデマンド料金になります。" }
+        ]
+      },
+      "services": ["ec2"],
+      "reference_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-011",
+      "domain": "billing",
+      "text": "AWSのデータ転送料金の一般的な考え方として正しいものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "受信と送信はどちらもすべて無料である" },
+        { "id": "b", "text": "受信だけに料金がかかり、送信は無料である" },
+        { "id": "c", "text": "リージョン間の転送は常に無料である" },
+        { "id": "d", "text": "インターネットからAWSへの受信は無料で、AWSからインターネットへの送信は課金対象になる" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "一般にインターネットからの受信（イン）は無料で、外部への送信（アウト）やリージョン間の転送は料金がかかります。",
+        "others": [
+          { "choice": "a", "note": "送信には料金がかかる場合があります。" },
+          { "choice": "b", "note": "実際は逆です。" },
+          { "choice": "c", "note": "リージョン間の転送は課金対象になります。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/cur/latest/userguide/cur-data-transfers-charges.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-012",
+      "domain": "billing",
+      "text": "自分のアカウントのリソースに影響するAWS側の障害や、予定されているメンテナンスを確認したい場合に使うものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Health Dashboard" },
+        { "id": "b", "text": "AWS Cost Explorer" },
+        { "id": "c", "text": "AWS Pricing Calculator" },
+        { "id": "d", "text": "AWS Artifact" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "AWS Health Dashboard では、アカウントに関係するイベントや予定された変更を確認できます。",
+        "others": [
+          { "choice": "b", "note": "費用を分析するツールです。" },
+          { "choice": "c", "note": "料金を見積もるツールです。" },
+          { "choice": "d", "note": "コンプライアンス文書を入手するサービスです。" }
+        ]
+      },
+      "services": ["healthdashboard"],
+      "reference_url": "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-013",
+      "domain": "billing",
+      "text": "AWS上のリソースがスパム送信や不正アクセスに使われていると気づきました。どこに報告するのが適切ですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Pricing Calculator" },
+        { "id": "b", "text": "AWS Trust & Safety チーム（不正利用の報告窓口）" },
+        { "id": "c", "text": "AWS Artifact" },
+        { "id": "d", "text": "AWS Budgets" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "AWSのリソースの不正利用は、専用の報告フォームなどから Trust & Safety チームに通報します。",
+        "others": [
+          { "choice": "a", "note": "料金を見積もるツールで、報告窓口ではありません。" },
+          { "choice": "c", "note": "コンプライアンス文書を入手するサービスです。" },
+          { "choice": "d", "note": "予算を管理する機能です。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-014",
+      "domain": "billing",
+      "text": "AWS Organizations の一括請求（コンソリデーティッドビリング）の利点を2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "全アカウントの利用料金が無料になる" },
+        { "id": "b", "text": "複数アカウントの請求を1つにまとめて支払える" },
+        { "id": "c", "text": "各アカウントのIAM権限の設定が不要になる" },
+        { "id": "d", "text": "全アカウントのデータが自動で暗号化される" },
+        { "id": "e", "text": "利用量が合算され、ボリューム割引を受けやすくなる" }
+      ],
+      "answers": ["b", "e"],
+      "explanation": {
+        "why": "管理アカウントがまとめて支払い、利用量を合算することで割引の段階に届きやすくなります。",
+        "others": [
+          { "choice": "a", "note": "料金はかかります。まとめて支払う仕組みです。" },
+          { "choice": "c", "note": "権限の管理は別に必要です。" },
+          { "choice": "d", "note": "請求の機能は暗号化を行いません。" }
+        ]
+      },
+      "services": ["organizations"],
+      "reference_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-015",
+      "domain": "billing",
+      "text": "サポートの有料プランに関係なく利用できる、自己解決のための情報源を2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "AWS re:Post（コミュニティQ&Aとナレッジセンター）" },
+        { "id": "b", "text": "AWSの担当者が自社に常駐するサービス" },
+        { "id": "c", "text": "AWSの公式ドキュメントとホワイトペーパー" },
+        { "id": "d", "text": "他社の非公開の社内資料" },
+        { "id": "e", "text": "AWSの社内向けチケットシステム" }
+      ],
+      "answers": ["a", "c"],
+      "explanation": {
+        "why": "公式ドキュメント、ホワイトペーパー、re:Post は、誰でも自己解決に使えます。",
+        "others": [
+          { "choice": "b", "note": "誰でも使える自己解決の情報源ではありません。" },
+          { "choice": "d", "note": "AWSが提供する情報源ではありません。" },
+          { "choice": "e", "note": "利用者は使えません。" }
+        ]
+      },
+      "services": [],
+      "reference_url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-016",
+      "domain": "concepts",
+      "text": "オンプレミスの Microsoft SQL Server を、アプリケーションの作りは大きく変えずに Amazon RDS for SQL Server へ移し、バックアップなどの運用負担を減らします。7つの移行戦略（7R）のどれにあたりますか。",
+      "choices": [
+        { "id": "a", "text": "リプラットフォーム" },
+        { "id": "b", "text": "リホスト" },
+        { "id": "c", "text": "リファクタリング" },
+        { "id": "d", "text": "リパーチェス" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "コアの作りは保ちつつ、マネージドサービスを使うような一部の最適化を加えるのがリプラットフォームです。",
+        "others": [
+          { "choice": "b", "note": "「そのまま移す」戦略で、構成を変えずにサーバーごと移します。マネージドサービスへの載せ替えは含みません。" },
+          { "choice": "c", "note": "「作り直す」戦略で、クラウドの機能を活かすようにアーキテクチャを変えます。" },
+          { "choice": "d", "note": "「買い替える」戦略で、SaaSなど別の製品に移ります。" }
+        ]
+      },
+      "services": ["rds"],
+      "reference_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-017",
+      "domain": "concepts",
+      "text": "オンプレミスの Oracle データベースを Amazon Aurora PostgreSQL へ移行します。テーブル定義などの構造の変換と、データの移行に使うものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "AWS DataSync" },
+        { "id": "b", "text": "AWS CloudFormation" },
+        { "id": "c", "text": "AWS DMS Schema Conversion（AWS SCT の変換エンジン）" },
+        { "id": "d", "text": "AWS Application Migration Service" },
+        { "id": "e", "text": "AWS Database Migration Service（AWS DMS）のデータ移行" }
+      ],
+      "answers": ["c", "e"],
+      "explanation": {
+        "why": "異なる種類のデータベース間では、まず構造（スキーマ）を変換し、次にデータを移します。どちらも AWS DMS の機能で、変換は DMS Schema Conversion（AWS SCT の変換エンジンを利用）、データの移行は DMS のデータ移行が担当します。",
+        "others": [
+          { "choice": "a", "note": "ファイルやオブジェクトの転送用で、データベースの移行には使いません。" },
+          { "choice": "b", "note": "AWSのリソースをテンプレートから構築するサービスです。" },
+          { "choice": "d", "note": "サーバーをそのままAWSへ移すサービスで、データベースの種類は変えません。" }
+        ]
+      },
+      "services": ["dms", "dmsschemaconversion"],
+      "reference_url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-concepts-018",
+      "domain": "concepts",
+      "text": "オンプレミスのNFSにある数百TBのファイルを Amazon S3 へ移します。ネットワーク帯域は十分にあり、暗号化と整合性の検証を行いながら転送を自動化したいと考えています。最も適したサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Snowball Edge（Snow Family）" },
+        { "id": "b", "text": "AWS Database Migration Service（AWS DMS）" },
+        { "id": "c", "text": "AWS DataSync" },
+        { "id": "d", "text": "AWS Direct Connect" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "DataSync はオンプレミスや他のクラウドから AWS のストレージへ、ファイルやオブジェクトをネットワーク経由で転送します。なお、物理的に持ち込む場合は AWS Data Transfer Terminal などの選択肢があります。",
+        "others": [
+          { "choice": "a", "note": "物理デバイスでデータを運ぶ方式です。新規のお客様は利用できず、ネットワーク経由の転送には DataSync が案内されています。" },
+          { "choice": "b", "note": "データベースの移行用で、ファイルの転送用ではありません。" },
+          { "choice": "d", "note": "専用の接続回線を用意するサービスで、ファイルを転送するツールではありません。" }
+        ]
+      },
+      "services": ["datasync", "s3"],
+      "reference_url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-016",
+      "domain": "security",
+      "text": "あるセキュリティグループの設定が「いつ、どう変わったか」を時系列で確認し、社内ルールに反した状態を自動で検出したいと考えています。どのサービスを使いますか。",
+      "choices": [
+        { "id": "a", "text": "AWS Config" },
+        { "id": "b", "text": "AWS CloudTrail" },
+        { "id": "c", "text": "Amazon GuardDuty" },
+        { "id": "d", "text": "Amazon Inspector" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Config はリソースの設定と関係の履歴を記録し、ルールに照らして非準拠を示します。キーワードは「設定の変更履歴」と「準拠」です。",
+        "others": [
+          { "choice": "b", "note": "「誰が、どのAPI操作をしたか」の記録です。設定状態の履歴とルール評価が中心の Config とは異なります。" },
+          { "choice": "c", "note": "ログを分析して不審な活動（脅威）を検出します。" },
+          { "choice": "d", "note": "ソフトウェアの脆弱性などを検査します。" }
+        ]
+      },
+      "services": ["config", "securitygroup"],
+      "reference_url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-017",
+      "domain": "security",
+      "text": "セキュリティグループとネットワークACLの説明として正しいものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "セキュリティグループには拒否ルールを設定できる" },
+        { "id": "b", "text": "ネットワークACLはステートフルである" },
+        { "id": "c", "text": "セキュリティグループはステートフルで、許可した通信の戻りは自動的に許可される" },
+        { "id": "d", "text": "セキュリティグループはサブネット全体に適用する" },
+        { "id": "e", "text": "ネットワークACLはサブネット単位で適用し、拒否ルールを設定できる" }
+      ],
+      "answers": ["c", "e"],
+      "explanation": {
+        "why": "セキュリティグループは「リソース単位・許可のみ・ステートフル」、ネットワークACLは「サブネット単位・許可と拒否・ステートレス」です。",
+        "others": [
+          { "choice": "a", "note": "セキュリティグループに書けるのは許可ルールだけです。" },
+          { "choice": "b", "note": "ネットワークACLはステートレスで、戻りの通信にも許可ルールが必要です。" },
+          { "choice": "d", "note": "サブネット単位はネットワークACLです。セキュリティグループはインスタンスなどのリソース単位です。" }
+        ]
+      },
+      "services": ["securitygroup", "networkacl"],
+      "reference_url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-018",
+      "domain": "security",
+      "text": "AWS Organizations の多数のアカウントに共通の AWS WAF ルールを適用し、今後追加されるアカウントやリソースにも自動で適用したいと考えています。どのサービスを使いますか。",
+      "choices": [
+        { "id": "a", "text": "AWS WAF" },
+        { "id": "b", "text": "AWS Shield Standard" },
+        { "id": "c", "text": "AWS Firewall Manager" },
+        { "id": "d", "text": "Amazon GuardDuty" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "Firewall Manager は、複数のアカウントやリソースの保護設定を一元管理し、新しく追加されたものにも適用します。キーワードは「組織全体に一括」です。",
+        "others": [
+          { "choice": "a", "note": "Webリクエストを遮断するルールそのものを扱います。複数アカウントへの一括適用が目的なら Firewall Manager です。" },
+          { "choice": "b", "note": "DDoS攻撃への基本的な保護で、ルールの一元配布はしません。" },
+          { "choice": "d", "note": "脅威を検出するサービスで、ファイアウォールのルールは配布しません。" }
+        ]
+      },
+      "services": ["firewallmanager", "waf", "organizations"],
+      "reference_url": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-019",
+      "domain": "security",
+      "text": "重要な公開サービスのDDoS対策として、専門チーム（Shield Response Team）の支援や、攻撃で増えた利用料に対するサービスクレジットの申請を利用したいと考えています。対象のサポートプランは契約済みです。追加で必要なものはどれですか。",
+      "choices": [
+        { "id": "a", "text": "AWS Shield Standard" },
+        { "id": "b", "text": "AWS WAF" },
+        { "id": "c", "text": "Amazon GuardDuty" },
+        { "id": "d", "text": "AWS Shield Advanced" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "Shield Advanced は有料のサブスクリプションで、保護対象への追加のDDoS対策を提供します。SRT の利用には対象のサポートプランへの加入も必要で、クレジットの申請には条件があります。",
+        "others": [
+          { "choice": "a", "note": "追加料金なしで自動的に適用される基本的な保護で、専門チームの支援は含みません。" },
+          { "choice": "b", "note": "Webリクエストを条件で遮断するサービスで、専門チームによるDDoS対応の支援は別です。" },
+          { "choice": "c", "note": "脅威の検出サービスで、DDoS対応の支援は提供しません。" }
+        ]
+      },
+      "services": ["shield"],
+      "reference_url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-020",
+      "domain": "security",
+      "text": "Amazon S3 に保存された大量のファイルの中に、個人情報などの機密データが含まれていないかを自動で見つけたいと考えています。どのサービスを使いますか。",
+      "choices": [
+        { "id": "a", "text": "Amazon Macie" },
+        { "id": "b", "text": "Amazon GuardDuty" },
+        { "id": "c", "text": "Amazon Inspector" },
+        { "id": "d", "text": "AWS KMS" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Macie は機械学習とパターン照合で、S3内の機密データを検出します。キーワードは「S3」と「個人情報」です。",
+        "others": [
+          { "choice": "b", "note": "不審な活動などの脅威を検出します。データの中身から機密情報を分類するのは Macie です。" },
+          { "choice": "c", "note": "EC2やコンテナイメージなどの脆弱性を検査します。" },
+          { "choice": "d", "note": "暗号化キーを管理するサービスで、中身の検出はしません。" }
+        ]
+      },
+      "services": ["macie", "s3"],
+      "reference_url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-security-021",
+      "domain": "security",
+      "text": "自社で開発したモバイルアプリに、一般の利用者向けのサインアップとサインイン（SNSアカウントでのログインを含む）を追加します。どのサービスを使いますか。",
+      "choices": [
+        { "id": "a", "text": "AWS IAM Identity Center" },
+        { "id": "b", "text": "Amazon Cognito" },
+        { "id": "c", "text": "AWS Identity and Access Management（IAM）" },
+        { "id": "d", "text": "AWS Secrets Manager" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "Cognito は Web やモバイルアプリの利用者の認証と認可を提供します。「アプリの利用者」は Cognito、「社員」は IAM Identity Center と覚えます。",
+        "others": [
+          { "choice": "a", "note": "従業員などが複数のAWSアカウントや業務アプリを使うためのサインインを一元管理します。" },
+          { "choice": "c", "note": "AWSリソースへのアクセス権限を管理します。アプリの一般利用者を登録する仕組みではありません。" },
+          { "choice": "d", "note": "パスワードなどの秘密情報を保管するサービスです。" }
+        ]
+      },
+      "services": ["cognito"],
+      "reference_url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-016",
+      "domain": "technology",
+      "text": "急増する注文データをいったんためておき、処理側のサーバーが自分のペースで取り出して処理できるようにします。どのサービスが適していますか。",
+      "choices": [
+        { "id": "a", "text": "Amazon SQS" },
+        { "id": "b", "text": "Amazon SNS" },
+        { "id": "c", "text": "Amazon EventBridge" },
+        { "id": "d", "text": "Amazon CloudWatch" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "SQS はメッセージキューで、送る側と処理する側を切り離します。キーワードは「ためる」「取り出す」です。",
+        "others": [
+          { "choice": "b", "note": "発行した内容を購読者へ配信（プッシュ）する仕組みで、受け手が取りに来るキューではありません。" },
+          { "choice": "c", "note": "ルールに基づいてイベントを宛先へ振り分けるイベントバスです。" },
+          { "choice": "d", "note": "指標やログを監視するサービスです。" }
+        ]
+      },
+      "services": ["sqs"],
+      "reference_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-017",
+      "domain": "technology",
+      "text": "SaaSやAWSのサービスで発生するイベントを受け取り、イベントの内容に応じたルールで異なる処理先へ振り分けたいと考えています。最も適したサービスはどれですか。",
+      "choices": [
+        { "id": "a", "text": "Amazon SNS" },
+        { "id": "b", "text": "Amazon EventBridge" },
+        { "id": "c", "text": "Amazon SQS" },
+        { "id": "d", "text": "AWS CloudTrail" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "EventBridge はサーバーレスのイベントバスで、ルールに一致したイベントを宛先へ送ります。キーワードは「イベント」「ルール」「SaaS連携」です。",
+        "others": [
+          { "choice": "a", "note": "トピックの購読者へ通知を配信するのが中心です。SaaSのイベントを受けてルールで振り分ける用途は EventBridge です。" },
+          { "choice": "c", "note": "メッセージをためるキューで、ルールによる振り分けはしません。" },
+          { "choice": "d", "note": "API操作の記録サービスです。" }
+        ]
+      },
+      "services": ["eventbridge"],
+      "reference_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-018",
+      "domain": "technology",
+      "text": "会議の録音を文字に起こし、別の案内文は音声で読み上げたいと考えています。使うサービスを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "Amazon Transcribe" },
+        { "id": "b", "text": "Amazon Translate" },
+        { "id": "c", "text": "Amazon Comprehend" },
+        { "id": "d", "text": "Amazon Polly" },
+        { "id": "e", "text": "Amazon Textract" }
+      ],
+      "answers": ["a", "d"],
+      "explanation": {
+        "why": "Transcribe は音声をテキストに、Polly はテキストを音声に変換します。向きが逆の2つです。",
+        "others": [
+          { "choice": "b", "note": "テキストを別の言語に翻訳します。" },
+          { "choice": "c", "note": "文章の感情や重要な語句などを分析します。" },
+          { "choice": "e", "note": "スキャンした文書の画像から文字を取り出します。" }
+        ]
+      },
+      "services": ["transcribe", "polly"],
+      "reference_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-019",
+      "domain": "technology",
+      "text": "紙の請求書をスキャンした画像から、文字だけでなく表や入力欄の内容も取り出したいと考えています。どのサービスを使いますか。",
+      "choices": [
+        { "id": "a", "text": "Amazon Comprehend" },
+        { "id": "b", "text": "Amazon Translate" },
+        { "id": "c", "text": "Amazon Lex" },
+        { "id": "d", "text": "Amazon Textract" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "Textract はスキャン文書から印字・手書きの文字、フォーム、表を抽出します。",
+        "others": [
+          { "choice": "a", "note": "テキストの内容（感情、固有の表現など）を分析します。表の読み取りが目的なら Textract です。" },
+          { "choice": "b", "note": "テキストを翻訳します。" },
+          { "choice": "c", "note": "音声やテキストで対話するチャットボットを作ります。" }
+        ]
+      },
+      "services": ["textract", "comprehend", "translate", "lex"],
+      "reference_url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-020",
+      "domain": "technology",
+      "text": "専用回線の敷設を待たずに、インターネット経由の暗号化されたトンネルでオンプレミスと VPC を接続したいと考えています。どれを使いますか。",
+      "choices": [
+        { "id": "a", "text": "AWS Site-to-Site VPN" },
+        { "id": "b", "text": "AWS Direct Connect" },
+        { "id": "c", "text": "Amazon CloudFront" },
+        { "id": "d", "text": "Amazon Route 53" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Site-to-Site VPN は IPsec の暗号化トンネルで接続します。「インターネット経由・暗号化・早い」はVPN、「専用線・安定した帯域」は Direct Connect です。",
+        "others": [
+          { "choice": "b", "note": "専用の回線でインターネットを経由せずに接続します。物理的な接続の準備が必要です。" },
+          { "choice": "c", "note": "コンテンツを利用者の近くから配信するサービスです。" },
+          { "choice": "d", "note": "DNSのサービスで、拠点間の接続は作りません。" }
+        ]
+      },
+      "services": ["sitetositevpn", "directconnect", "vpc"],
+      "reference_url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-021",
+      "domain": "technology",
+      "text": "AWSのグローバルインフラストラクチャの説明として正しいものを2つ選んでください。（2つ選択）",
+      "choices": [
+        { "id": "a", "text": "アベイラビリティーゾーンは、複数のリージョンをまとめた単位である" },
+        { "id": "b", "text": "リージョンは、複数のアベイラビリティーゾーンで構成される" },
+        { "id": "c", "text": "エッジロケーションは、アベイラビリティーゾーンの別名である" },
+        { "id": "d", "text": "エッジロケーションは、利用者の近くでコンテンツをキャッシュして配信するために使われる" },
+        { "id": "e", "text": "アベイラビリティーゾーンは、必ず1つのデータセンターだけで構成される" }
+      ],
+      "answers": ["b", "d"],
+      "explanation": {
+        "why": "リージョンは地理的な地域、AZはその中の独立した拠点、エッジロケーションは CloudFront がコンテンツをキャッシュして配信する拠点です。",
+        "others": [
+          { "choice": "a", "note": "包含関係が逆で、AZはリージョンの中にあります。" },
+          { "choice": "c", "note": "エッジロケーションは CloudFront などの配信拠点で、AZとは別のものです。" },
+          { "choice": "e", "note": "AZは1つ以上のデータセンターで構成されます。" }
+        ]
+      },
+      "services": ["cloudfront"],
+      "reference_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/disaster-recovery-resiliency.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-022",
+      "domain": "technology",
+      "text": "多数のサーバーに、SSHで1台ずつログインせずにパッチを適用したり、コマンドを実行したりしたいと考えています。どのサービスを使いますか。",
+      "choices": [
+        { "id": "a", "text": "AWS Service Catalog" },
+        { "id": "b", "text": "AWS Config" },
+        { "id": "c", "text": "AWS Systems Manager" },
+        { "id": "d", "text": "AWS CloudFormation" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "Systems Manager は、サーバーなどをまとめて可視化・操作します（パッチ適用、Run Command、Session Manager など）。",
+        "others": [
+          { "choice": "a", "note": "承認済みの製品をカタログ化し、利用者がセルフサービスで起動できるようにするサービスです。複数のサーバーへのパッチ適用や Run Command を直接管理する主な用途は Systems Manager です。" },
+          { "choice": "b", "note": "設定の記録と評価が中心のサービスです。" },
+          { "choice": "d", "note": "テンプレートからリソースを構築するサービスです。" }
+        ]
+      },
+      "services": ["systemsmanager", "servicecatalog"],
+      "reference_url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-technology-023",
+      "domain": "technology",
+      "text": "長年蓄積した大量の販売データに対して、集計などの複雑な分析クエリを実行するデータウェアハウスが必要です。どのサービスが適していますか。",
+      "choices": [
+        { "id": "a", "text": "Amazon RDS" },
+        { "id": "b", "text": "Amazon DynamoDB" },
+        { "id": "c", "text": "Amazon ElastiCache" },
+        { "id": "d", "text": "Amazon Redshift" }
+      ],
+      "answers": ["d"],
+      "explanation": {
+        "why": "Redshift はマネージド型のデータウェアハウスです。キーワードは「分析」「大量の履歴データ」です。",
+        "others": [
+          { "choice": "a", "note": "業務の取引処理などに使うリレーショナルデータベースで、大規模な分析専用ではありません。" },
+          { "choice": "b", "note": "キーによる高速な読み書きが得意なNoSQLデータベースです。" },
+          { "choice": "c", "note": "メモリ上にデータを置いて応答を速くするキャッシュです。" }
+        ]
+      },
+      "services": ["redshift", "rds", "dynamodb", "elasticache"],
+      "reference_url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-016",
+      "domain": "billing",
+      "text": "コスト最適化、セキュリティ、耐障害性、サービスの上限など、複数の観点でAWS環境をベストプラクティスと照らし合わせて確認したいと考えています。どれを使いますか。",
+      "choices": [
+        { "id": "a", "text": "AWS Trusted Advisor" },
+        { "id": "b", "text": "AWS Compute Optimizer" },
+        { "id": "c", "text": "AWS Cost Explorer" },
+        { "id": "d", "text": "AWS Budgets" }
+      ],
+      "answers": ["a"],
+      "explanation": {
+        "why": "Trusted Advisor は複数の分野のチェックを行います。確認できる項目はサポートの契約内容によって異なります。",
+        "others": [
+          { "choice": "b", "note": "使用状況から、コンピューティングなどのリソースの適切なサイズや構成を推奨することに特化しています。" },
+          { "choice": "c", "note": "費用と使用量をグラフなどで分析します。" },
+          { "choice": "d", "note": "予算を設定し、超えそうなときに通知します。" }
+        ]
+      },
+      "services": ["trustedadvisor", "computeoptimizer"],
+      "reference_url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-017",
+      "domain": "billing",
+      "text": "ソケット数やコア数に基づく手持ちのソフトウェアライセンスを持ち込むため、物理サーバーを専有して利用したいと考えています。どれを選びますか。",
+      "choices": [
+        { "id": "a", "text": "Savings Plans" },
+        { "id": "b", "text": "Amazon EC2 Dedicated Hosts" },
+        { "id": "c", "text": "リザーブドインスタンス" },
+        { "id": "d", "text": "スポットインスタンス" }
+      ],
+      "answers": ["b"],
+      "explanation": {
+        "why": "Dedicated Hosts は物理サーバーを専有し、ソケットやコアを把握できるため、持ち込みライセンス（BYOL）に使えます。",
+        "others": [
+          { "choice": "a", "note": "一定の利用額を約束して割引を受ける料金モデルで、物理サーバーを専有するものではありません。" },
+          { "choice": "c", "note": "条件を指定した利用を約束して割引を受けるもので、ソケットやコアは見えません。" },
+          { "choice": "d", "note": "余っている容量を安く使うもので、中断される場合があります。" }
+        ]
+      },
+      "services": ["dedicatedhosts", "savingsplans", "ec2"],
+      "reference_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "clf-billing-018",
+      "domain": "billing",
+      "text": "1年以上の利用を約束して割引を受けたいのですが、今後インスタンスファミリーやリージョンを変えたり、AWS Fargate や AWS Lambda に移したりする可能性があります。どれが最も適していますか。",
+      "choices": [
+        { "id": "a", "text": "EC2 Instance Savings Plans" },
+        { "id": "b", "text": "スタンダードリザーブドインスタンス" },
+        { "id": "c", "text": "Compute Savings Plans" },
+        { "id": "d", "text": "スポットインスタンス" }
+      ],
+      "answers": ["c"],
+      "explanation": {
+        "why": "Compute Savings Plans はファミリーやリージョンを問わず、EC2、Fargate、Lambda の利用に適用されます。柔軟性なら Compute、ファミリーを固定して割引を高めるなら EC2 Instance です。",
+        "others": [
+          { "choice": "a", "note": "割引率は高めですが、特定のリージョンの特定のインスタンスファミリーに限られます。" },
+          { "choice": "b", "note": "インスタンスの条件を指定して約束するもので、Fargate や Lambda には適用されません。" },
+          { "choice": "d", "note": "利用を約束する割引ではなく、中断される場合があります。" }
+        ]
+      },
+      "services": ["savingsplans", "fargate", "lambda"],
+      "reference_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "review_status": "reviewed"
     }
   ]
 }
